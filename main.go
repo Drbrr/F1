@@ -4,24 +4,60 @@ import "fmt"
 
 func main() {
 	var namaTim string
-	var keputusanStrategi string
+	var inputKode string
 	var kodePit byte
-	var waktuPitStop float64
 	var timeLossDasar float64
 	var selisihWaktu float64
-	var pitWindowTerbuka bool
 	var statusPitWindow string
+	var pitWindowTerbuka bool
+	var keputusanStrategi string
 
-	namaTim = "Red Bull Racing"
-	keputusanStrategi = ""
-	kodePit = 'N'
-	waktuPitStop = 2.4
-	timeLossDasar = 21.0
-	selisihWaktu = 10.0
-	pitWindowTerbuka = true
-	statusPitWindow = "y"
+	fmt.Println("=== PENGECEK PIT STOP & TIME LOSS F1 ===")
+	fmt.Print("Masukkan nama tim: ")
+	fmt.Scanln(&namaTim)
 
-	fmt.Println("Tim:", namaTim, "| Keputusan:", keputusanStrategi)
-	fmt.Printf("Kode Pit: %c | Pit Stop: %.1fs | Time Loss Dasar: %.1fs | Gap: %.1fs | Window: %t (%s)\n",
-		kodePit, waktuPitStop, timeLossDasar, selisihWaktu, pitWindowTerbuka, statusPitWindow)
+	for {
+		fmt.Print("Masukkan kode pit (N = Normal, S = Safety Car, V = Virtual SC): ")
+		fmt.Scanln(&inputKode)
+		if len(inputKode) == 1 {
+			kodePit = inputKode[0]
+			if kodePit == 'N' || kodePit == 'S' || kodePit == 'V' {
+				break
+			}
+		}
+		fmt.Println("Error: Kode pit tidak valid. Gunakan 'N', 'S', atau 'V'.")
+	}
+
+	for {
+		fmt.Print("Masukkan estimasi time loss dasar (detik, > 0): ")
+		fmt.Scanln(&timeLossDasar)
+		if timeLossDasar > 0 {
+			break
+		}
+		fmt.Println("Error: Time loss dasar harus lebih besar dari 0.")
+	}
+
+	for {
+		fmt.Print("Masukkan selisih waktu / gap saat ini (detik, >= 0): ")
+		fmt.Scanln(&selisihWaktu)
+		if selisihWaktu >= 0 {
+			break
+		}
+		fmt.Println("Error: Selisih waktu tidak boleh negatif.")
+	}
+
+	for {
+		fmt.Print("Apakah pit window terbuka? (y/n): ")
+		fmt.Scanln(&statusPitWindow)
+		if statusPitWindow == "y" || statusPitWindow == "Y" {
+			pitWindowTerbuka = true
+			break
+		} else if statusPitWindow == "n" || statusPitWindow == "N" {
+			pitWindowTerbuka = false
+			break
+		}
+		fmt.Println("Error: Input harus 'y' atau 'n'.")
+	}
+
+	fmt.Printf("Data lengkap -> Tim: %s | Gap: %.1fs | Window Terbuka: %t\n", namaTim, selisihWaktu, pitWindowTerbuka)
 }
