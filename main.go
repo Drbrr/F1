@@ -59,7 +59,6 @@ func main() {
 		fmt.Println("Error: Input harus 'y' atau 'n'.")
 	}
 
-	// While Untuk Gap
 	batasGapAman := 15.0
 	putaranPantau := 0
 	maxPantau := 5
@@ -70,5 +69,26 @@ func main() {
 		fmt.Printf("[Pantau #%d] Gap terupdate menjadi %.1f detik\n", putaranPantau, selisihWaktu)
 	}
 
-	fmt.Printf("Gap akhir setelah pemantauan: %.1f detik\n", selisihWaktu)
+	var timeLossEfektif float64
+	if kodePit == 'S' {
+		timeLossEfektif = timeLossDasar - 9.0
+	} else if kodePit == 'V' {
+		timeLossEfektif = timeLossDasar - 6.0
+	} else {
+		timeLossEfektif = timeLossDasar
+	}
+
+	if timeLossEfektif < 1.0 {
+		timeLossEfektif = 1.0
+	}
+
+	if pitWindowTerbuka && selisihWaktu >= timeLossEfektif {
+		keputusanStrategi = "MENGUNTUNGKAN - Masuk pit aman"
+	} else if !pitWindowTerbuka {
+		keputusanStrategi = "RUGI / TUNDA - Pit window belum terbuka"
+	} else {
+		keputusanStrategi = "RUGI - Gap belum cukup untuk menutup time loss"
+	}
+
+	fmt.Printf("Time Loss Efektif: %.1fs | Keputusan: %s\n", timeLossEfektif, keputusanStrategi)
 }
