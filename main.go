@@ -90,5 +90,44 @@ func main() {
 		keputusanStrategi = "RUGI - Gap belum cukup untuk menutup time loss"
 	}
 
-	fmt.Printf("Time Loss Efektif: %.1fs | Keputusan: %s\n", timeLossEfektif, keputusanStrategi)
+	// Tambahan Tahap 5a: Pola repeat-until untuk pengecekan kru pit
+	cekKru := 0
+	selesaiServis := false
+	for {
+		cekKru++
+		fmt.Printf("[Pit Crew] Pengecekan kru pit #%d berjalan...\n", cekKru)
+		if cekKru >= 2 {
+			selesaiServis = true
+		}
+		if selesaiServis {
+			break
+		}
+	}
+
+	// Tambahan Tahap 5b: For loop akumulasi durasi pit stop
+	var jumlahPit int
+	for {
+		fmt.Print("Masukkan jumlah pit stop yang dihitung (>= 1): ")
+		fmt.Scanln(&jumlahPit)
+		if jumlahPit >= 1 {
+			break
+		}
+		fmt.Println("Error: Jumlah pit stop minimal 1.")
+	}
+
+	var totalWaktuPit float64 = 0
+	for i := 1; i <= jumlahPit; i++ {
+		var durasi float64
+		for {
+			fmt.Printf("Masukkan durasi pit stop ke-%d (detik, > 0): ", i)
+			fmt.Scanln(&durasi)
+			if durasi > 0 {
+				break
+			}
+			fmt.Println("Error: Durasi harus lebih dari 0.")
+		}
+		totalWaktuPit += durasi
+	}
+
+	fmt.Printf("Total waktu berhenti di pit: %.1f detik\n", totalWaktuPit)
 }
