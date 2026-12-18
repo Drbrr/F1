@@ -59,5 +59,16 @@ func main() {
 		fmt.Println("Error: Input harus 'y' atau 'n'.")
 	}
 
-	fmt.Printf("Data lengkap -> Tim: %s | Gap: %.1fs | Window Terbuka: %t\n", namaTim, selisihWaktu, pitWindowTerbuka)
+	// While Untuk Gap
+	batasGapAman := 15.0
+	putaranPantau := 0
+	maxPantau := 5
+
+	for pitWindowTerbuka && selisihWaktu < batasGapAman && putaranPantau < maxPantau {
+		putaranPantau++
+		selisihWaktu += 2.0
+		fmt.Printf("[Pantau #%d] Gap terupdate menjadi %.1f detik\n", putaranPantau, selisihWaktu)
+	}
+
+	fmt.Printf("Gap akhir setelah pemantauan: %.1f detik\n", selisihWaktu)
 }
