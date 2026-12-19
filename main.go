@@ -90,7 +90,6 @@ func main() {
 		keputusanStrategi = "RUGI - Gap belum cukup untuk menutup time loss"
 	}
 
-	// Tambahan Tahap 5a: Pola repeat-until untuk pengecekan kru pit
 	cekKru := 0
 	selesaiServis := false
 	for {
@@ -104,7 +103,6 @@ func main() {
 		}
 	}
 
-	// Tambahan Tahap 5b: For loop akumulasi durasi pit stop
 	var jumlahPit int
 	for {
 		fmt.Print("Masukkan jumlah pit stop yang dihitung (>= 1): ")
